@@ -1,0 +1,87 @@
+/* Design tokens. Edit colours, type and spacing here. */
+
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/SpaceGrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  /* Typefaces */
+  --font-display: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid type scale */
+  --fs-hero: clamp(3.4rem, 1.6rem + 6.2vw, 6.9rem);      /* about 54px to 110px */
+  --fs-h2: clamp(2.2rem, 1.3rem + 3.2vw, 4rem);
+  --fs-h3: clamp(1.45rem, 1.1rem + 1.1vw, 2rem);
+  --fs-h4: clamp(1.15rem, 1rem + .4vw, 1.3rem);
+  --fs-lead: clamp(1.12rem, .98rem + .55vw, 1.4rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-mono: .78rem;
+
+  /* 8px spacing system */
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 2.5rem; --s6: 3rem;
+  --s8: 4rem; --s10: 5rem; --s12: 6rem; --s16: 8rem; --s18: 9rem;
+  --section-y: clamp(5rem, 3rem + 6vw, 9rem);
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(1.25rem, .5rem + 3vw, 3rem);
+  --col-gap: clamp(1rem, .5rem + 1.2vw, 1.75rem);
+  --radius-s: 8px; --radius-m: 14px; --radius-l: 22px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --t-btn: 180ms; --t-comp: 280ms; --t-reveal: 600ms; --t-hero: 850ms;
+}
+
+/* Dark theme (default) */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080b12;
+  --bg-2: #0d131d;
+  --surface: #121a27;
+  --surface-2: #172131;
+  --text: #f1f5f9;
+  --text-2: #a9b6c8;
+  --muted: #8a97ab;
+  --accent: #38e8d0;
+  --accent-ink: #04231f;
+  --accent-2: #8f99fb;
+  --border: #233042;
+  --border-strong: #33435a;
+  --grid-line: rgba(148, 163, 184, .055);
+  --glow-1: rgba(56, 232, 208, .14);
+  --glow-2: rgba(129, 140, 248, .13);
+  --node: rgba(169, 182, 200, .55);
+  --edge: rgba(169, 182, 200, .14);
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 24px 48px -28px rgba(0,0,0,.7);
+  --nav-bg: rgba(8, 11, 18, .72);
+  --bar-muted: #2a3850;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --bg-2: #efece5;
+  --surface: #ffffff;
+  --surface-2: #f9f8f4;
+  --text: #1b1e24;
+  --text-2: #3d4451;
+  --muted: #5c6472;
+  --accent: #0b7a6e;
+  --accent-ink: #ffffff;
+  --accent-2: #4f46e5;
+  --border: #dcd7cc;
+  --border-strong: #c7c0b2;
+  --grid-line: rgba(27, 30, 36, .05);
+  --glow-1: rgba(11, 122, 110, .10);
+  --glow-2: rgba(79, 70, 229, .08);
+  --node: rgba(61, 68, 81, .5);
+  --edge: rgba(61, 68, 81, .13);
+  --shadow: 0 1px 2px rgba(27,30,36,.04), 0 24px 48px -30px rgba(27,30,36,.28);
+  --nav-bg: rgba(247, 245, 240, .78);
+  --bar-muted: #d9d3c6;
+}

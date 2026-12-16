@@ -1,0 +1,42 @@
+/* Motion. Everything here is gated behind .js so content is visible without JavaScript,
+   and switched off for people who prefer reduced motion. */
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero entrance: one orchestrated sequence on load */
+.js .hero-in { opacity: 0; animation: rise var(--t-hero) var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
+.js .hero__field { opacity: 0; animation: fade 1400ms var(--ease) 300ms forwards; }
+
+/* Section reveals */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Data marks draw in when their panel becomes visible */
+.js .reveal .funnel__bar,
+.js .reveal .bars__fill { transform: scaleX(0); transition: transform 900ms var(--ease); }
+.js .reveal.is-visible .funnel__bar,
+.js .reveal.is-visible .bars__fill { transform: scaleX(1); }
+.js .reveal .funnel li:nth-child(2) .funnel__bar, .js .reveal .bars li:nth-child(2) .bars__fill { transition-delay: 90ms; }
+.js .reveal .funnel li:nth-child(3) .funnel__bar, .js .reveal .bars li:nth-child(3) .bars__fill { transition-delay: 180ms; }
+.js .reveal .funnel li:nth-child(4) .funnel__bar, .js .reveal .bars li:nth-child(4) .bars__fill { transition-delay: 270ms; }
+.js .reveal .bars__ci { opacity: 0; transition: opacity 400ms var(--ease) 900ms; }
+.js .reveal.is-visible .bars__ci { opacity: 1; }
+.js .reveal .dots i { opacity: 0; transition: opacity 300ms var(--ease); transition-delay: calc(var(--i, 0) * 6ms + 300ms); }
+.js .reveal.is-visible .dots i { opacity: 1; }
+
+.preview--track path { stroke-dasharray: 260; stroke-dashoffset: 0; }
+.js .reveal .preview--track path { stroke-dashoffset: 260; transition: stroke-dashoffset 1400ms var(--ease) 200ms; }
+.js .reveal.is-visible .preview--track path { stroke-dashoffset: 0; }
+
+@media (hover: hover) {
+  .tile:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .js .hero-in, .js .reveal, .js .hero__field { opacity: 1; transform: none; }
+  .tile:hover { transform: none; }
+}
