@@ -1,0 +1,83 @@
+/* Responsive adjustments, widest first */
+
+@media (max-width: 1180px) {
+  .nav__menu { gap: 1rem; }
+  .nav__menu ul a { padding-inline: .55rem; }
+  .nav__menu ul a::after { left: .55rem; right: .55rem; }
+  .brand__name { display: none; }
+  .hero__copy { grid-column: 1 / span 8; }
+  .portrait { grid-column: 9 / span 4; }
+  .tile--a { grid-column: span 6; }
+  .tile--b { grid-column: span 3; grid-row: auto; }
+  .tile--c { grid-column: span 3; }
+  .tile--d, .tile--e { grid-column: span 3; }
+  .tile--f, .tile--g { grid-column: span 3; }
+}
+
+@media (max-width: 960px) {
+  /* Mobile menu */
+  .menu-toggle { display: grid; }
+  .no-js .menu-toggle { display: none; }
+  .nav__menu {
+    position: fixed; inset: 72px 0 auto 0; z-index: 49;
+    flex-direction: column; align-items: stretch; gap: 1.5rem;
+    padding: 1.5rem var(--gutter) 2rem;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity var(--t-comp) var(--ease), transform var(--t-comp) var(--ease), visibility 0s linear var(--t-comp);
+  }
+  .nav__menu.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav__menu ul { flex-direction: column; gap: 0; }
+  .nav__menu ul a { padding: 1rem 0; font-size: 1.25rem; font-family: var(--font-display); border-bottom: 1px solid var(--border); color: var(--text); }
+  .nav__menu ul a::after { display: none; }
+  .nav__menu ul a.is-active { color: var(--accent); }
+  .nav__cv { align-self: flex-start; }
+  .no-js .nav__menu { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 1rem; border: 0; background: transparent; }
+  .no-js .nav__inner { flex-wrap: wrap; height: auto; padding-block: 1rem; }
+  .no-js .nav__menu ul { flex-direction: row; flex-wrap: wrap; }
+  .no-js .nav__menu ul a { font-size: .95rem; padding: .4rem .6rem; border: 0; }
+  .brand__name { display: inline; }
+
+  .hero__grid { min-height: 0; row-gap: 2.5rem; }
+  .hero__copy { grid-column: 1 / -1; }
+  .portrait { grid-column: 1 / -1; justify-self: start; max-width: 260px; grid-row: 1; }
+  .hero__field { -webkit-mask-image: linear-gradient(180deg, #000 10%, rgba(0,0,0,.25) 60%, transparent 90%); mask-image: linear-gradient(180deg, #000 10%, rgba(0,0,0,.25) 60%, transparent 90%); opacity: .7; }
+  .hero__note { text-align: left; }
+
+  .cred__grid { grid-template-columns: repeat(2, 1fr); }
+  .cred__item { padding: 1.4rem 1.25rem; }
+  .cred__item:nth-child(odd) { padding-left: 0; }
+  .cred__item:nth-child(3) { border-left: 0; }
+  .cred__item:nth-child(n+3) { border-top: 1px solid var(--border); }
+
+  .split > .section-head { grid-column: 1 / -1; position: static; margin-bottom: 3rem; }
+  .split > :not(.section-head) { grid-column: 1 / -1; }
+
+  .paper__text, .paper--flip .paper__text { grid-column: 1 / -1; grid-row: auto; }
+  .paper .viz, .paper--flip .viz { grid-column: 1 / -1; grid-row: auto; position: static; margin-top: 2.5rem; }
+}
+
+@media (max-width: 680px) {
+  .portrait { max-width: 200px; }
+  .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .social { gap: 1.1rem; }
+  .paper__facts > div { grid-template-columns: 1fr; gap: .4rem; }
+  .viz__split { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .bars li { grid-template-columns: 1fr 3rem; row-gap: .35rem; }
+  .bars__name { grid-column: 1 / -1; }
+  .bars__track { grid-column: 1; }
+  .bento { grid-template-columns: 1fr; }
+  .tile--a, .tile--b, .tile--c, .tile--d, .tile--e, .tile--f, .tile--g { grid-column: auto; grid-row: auto; }
+  .cred__grid { grid-template-columns: 1fr; }
+  .cred__item, .cred__item:nth-child(odd) { padding: 1.1rem 0; border-left: 0 !important; }
+  .cred__item + .cred__item { border-top: 1px solid var(--border); }
+  .btn--large { font-size: .98rem; padding: 0 1.25rem; width: 100%; justify-content: center; }
+  .taxonomy li { flex-direction: column; gap: .2rem; }
+  .hero__bg::before, .hero__bg::after { filter: blur(50px); opacity: .7; }
+}
+
+@media print {
+  .nav, .progress, .hero__bg, .theme-toggle, .menu-toggle, .hero__note { display: none !important; }
+  .js .reveal, .js .hero-in { opacity: 1 !important; transform: none !important; }
+  body { background: #fff; color: #111; }
+}
