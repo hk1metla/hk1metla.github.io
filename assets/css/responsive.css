@@ -18,6 +18,7 @@
   .card--half { grid-column: span 6; }
   #p-scorecard { grid-column: span 12; }
   #p-scorecard .card__visual { height: 240px; }
+  .tl__when { white-space: normal; }
   .timeline::before { left: 7.75rem; }
   .tl { grid-template-columns: 6.5rem 1fr; }
   .tl::before { left: calc(7.75rem - 5px); }
@@ -60,11 +61,9 @@
   .portrait figcaption { display: none; }
   .tick--t { top: -10px; height: 6px; } .tick--r { right: -10px; width: 6px; }
   .portrait__frame picture { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
-  .hero__statement { max-width: 20ch; }
-  .hero__canvas { top: auto; bottom: 56px; height: clamp(300px, 50vw, 420px); -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }
+  .hero__canvas { top: auto; bottom: 44px; height: clamp(240px, 44vw, 340px); -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }
   .hero__light { background: radial-gradient(90% 50% at 70% 85%, var(--glow-cool), transparent 70%), radial-gradient(60% 30% at 100% 0%, var(--glow-indigo), transparent 70%); }
-  .hero__foot { flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: clamp(190px, 32vw, 300px); }
-  .scroll-cue { display: none; }
+  .hero__foot { flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: clamp(110px, 24vw, 190px); }
   .hero__fig { text-align: left; }
 
   .cred__grid { grid-template-columns: 1fr 1fr; }
@@ -79,6 +78,11 @@
 }
 
 /* ---------- Landscape phones: keep the menu usable ---------- */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .gallery[data-count="3"] .card { grid-column: 1 / -1; flex-direction: row; }
+  .gallery[data-count="3"] .card__visual { flex: 0 0 42%; height: auto; min-height: 240px; border-bottom: 0; border-right: 1px solid var(--border); }
+}
+
 @media (max-width: 960px) and (max-height: 520px) {
   .nav__links a { padding: .6rem 0; font-size: 1.15rem; }
   .nav__menu { gap: .75rem; padding-bottom: 1rem; }
@@ -91,6 +95,8 @@
   .card, .card--xl, .card--lg, .card--half, #p-scorecard { grid-column: 1 / -1; }
   .card--xl .card__visual, .card--lg .card__visual { height: 250px; }
   .section-head--row { align-items: flex-start; }
+  .gallery[data-count] .card { grid-column: 1 / -1; flex-direction: column; }
+  .gallery[data-count="1"] .card__visual { flex: none; height: 220px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
 
   /* Research map becomes a list of areas with project chips */
   .rmap, .rmap tbody, .rmap tr, .rmap th, .rmap td { display: block; }
@@ -108,14 +114,16 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
-  :root { --fs-name: clamp(3.6rem, .8rem + 17vw, 6.4rem); }
+  :root { --fs-name: clamp(3.5rem, .6rem + 14.5vw, 5.4rem); }
   .hero__id .city { display: none; }
+  .hero__role::before { display: none; }
   .hero__actions .btn { flex: 1 1 100%; }
   .hero__support { font-size: 1rem; }
   .cred__grid { grid-template-columns: 1fr; }
   .cred__item, .cred__item--lead + .cred__item { padding-inline: 0; border-left: 0; }
   .cred__item + .cred__item { border-top: 1px solid var(--border); border-left: 0; }
-  .section-head { margin-bottom: 2.25rem; }
+  .section-head { margin-bottom: 1.75rem; }
+  .study__more summary { min-height: 52px; }
 
   .study { padding: 1.1rem; border-radius: var(--radius-m); row-gap: 2rem; }
   .study__qa > div { grid-template-columns: 1fr; gap: .35rem; }
@@ -129,8 +137,8 @@
   .seg button { flex: 1; padding-inline: .5rem; }
   .ci-bars li { grid-template-columns: 1fr 3rem; row-gap: .3rem; }
   .ci-bars__name { grid-column: 1 / -1; }
-  .forest .lbl { font-size: 16px; }
-  .forest text { font-size: 13px; }
+  .forest .lbl { font-size: 19px; }
+  .forest text { font-size: 15px; }
 
   /* Probe table becomes stacked cards */
   .probes table, .probes tbody, .probes tr, .probes td { display: block; }
@@ -169,8 +177,14 @@
   .ci-bars__track { height: 14px; }
 }
 
+/* Touch targets */
+@media (pointer: coarse), (max-width: 960px) {
+  .link-arrow { padding-block: .65rem; }
+  .links, .card__links { column-gap: 1.25rem; row-gap: 0; }
+}
+
 @media print {
-  .nav, .progress, .hero__stage, .theme-toggle, .menu-toggle, .scroll-cue, .filters { display: none !important; }
+  .nav, .progress, .hero__stage, .theme-toggle, .menu-toggle, .filters { display: none !important; }
   .reveal-ready .reveal, .motion .hero * { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   body { background: #fff; color: #111; }
   body::after { display: none; }

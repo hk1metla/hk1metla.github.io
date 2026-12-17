@@ -107,6 +107,8 @@
         c.classList.toggle("is-filtered-out", !match);
         if (match) { shown++; c.classList.add("is-visible"); if (!was) { c.classList.remove("is-entering"); void c.offsetWidth; c.classList.add("is-entering"); } }
       });
+      var gal = document.querySelector(".gallery");
+      if (gal) gal.setAttribute("data-count", f === "all" ? "all" : String(shown));
       if (status) status.textContent = shown + (shown === 1 ? " project" : " projects") + " shown";
     });
   }

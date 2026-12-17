@@ -144,9 +144,9 @@
       <div><dt>Licence</dt><dd>Manuscript CC BY 4.0, code MIT</dd></div>
     </dl>
     <div class="article-actions">
-      <a class="btn btn--primary magnetic" href="https://doi.org/10.5281/zenodo.25169289">Read the preprint</a>
-      <a class="btn btn--ghost magnetic" href="https://github.com/hk1metla/CM3070-Skillens">Code and evaluation</a>
-      <a class="btn btn--ghost magnetic" href="https://cm370-skillens-kuxgzkqtmag6eozssjk5s6.streamlit.app/">Live demo</a>
+      <a class="btn btn--primary magnetic" href="https://doi.org/10.5281/zenodo.25169289">Read Paper</a>
+      <a class="btn btn--ghost magnetic" href="https://github.com/hk1metla/CM3070-Skillens">Source Code</a>
+      <a class="btn btn--ghost magnetic" href="https://cm370-skillens-kuxgzkqtmag6eozssjk5s6.streamlit.app/">Live Demo</a>
     </div>
   </div>
 </section>
@@ -162,7 +162,7 @@
     <section id="data" class="reveal">
       <h2>Data</h2>
       <p>The Open University Learning Analytics Dataset (OULAD) records virtual learning environment activity. Every activity row maps to a module presentation, so each item is one course offering.</p>
-      <div class="table-scroll"><table class="data">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Dataset statistics table"><table class="data">
         <thead><tr><th scope="col">Statistic</th><th scope="col">Value</th></tr></thead>
         <tbody>
           <tr><td>Activity rows</td><td class="n">10,655,280</td></tr>
@@ -202,7 +202,7 @@
       <h2>Results</h2>
       <p>Mean nDCG@10 over the 43 eligible learners, with 95% percentile bootstrap intervals. Both tables come from the same audit run; the second changes only the candidate policy.</p>
       <h3 class="mono plate__label" style="margin-top:1.5rem">Original ranking rules (preprint Table 2)</h3>
-      <div class="table-scroll"><table class="data">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Results under the original ranking rules"><table class="data">
         <thead><tr><th scope="col">Model</th><th scope="col">Precision@10</th><th scope="col">Recall@10</th><th scope="col">nDCG@10</th><th scope="col">95% interval</th></tr></thead>
         <tbody>
           <tr><td>Popularity</td><td class="n">0.074</td><td class="n">0.744</td><td class="n">0.384</td><td class="n">[0.287, 0.486]</td></tr>
@@ -212,7 +212,7 @@
         </tbody>
       </table></div>
       <h3 class="mono plate__label" style="margin-top:1.75rem">Shared unseen catalogue (preprint Table 3, exploratory)</h3>
-      <div class="table-scroll"><table class="data">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Results under the shared unseen catalogue"><table class="data">
         <thead><tr><th scope="col">Model</th><th scope="col">Precision@10</th><th scope="col">Recall@10</th><th scope="col">nDCG@10</th><th scope="col">95% interval</th></tr></thead>
         <tbody>
           <tr><td>Popularity</td><td class="n">0.077</td><td class="n">0.767</td><td class="n">0.398</td><td class="n">[0.302, 0.498]</td></tr>
@@ -248,7 +248,7 @@
     <section id="cite" class="reveal">
       <h2>Cite</h2>
       <div class="cite">
-        <pre id="bib-skillens">@misc{naeem2026skillens,
+        <pre id="bib-skillens" tabindex="0" aria-label="BibTeX entry for Skillens">@misc{naeem2026skillens,
   author    = {Naeem, Shahzaib},
   title     = {Skillens: Hybrid Educational Recommendation and an
                Audit of Evaluation Coverage on OULAD},

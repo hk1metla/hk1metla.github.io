@@ -3,7 +3,6 @@
    html.reveal-ready set by motion.js once scroll reveals are wired up
    Without either class every element is simply visible. */
 
-@keyframes cue { 0% { transform: translateY(-14px); } 60%, 100% { transform: translateY(40px); } }
 @keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -16,10 +15,9 @@
 .motion .hero__name .line:nth-child(2) > span { animation-delay: 230ms; }
 .motion .hero__id { animation: rise 700ms var(--ease) 40ms both; }
 .motion .hero__role { animation: rise 800ms var(--ease) 420ms both; }
-.motion .hero__statement { animation: rise 800ms var(--ease) 500ms both; }
 .motion .hero__support { animation: rise 800ms var(--ease) 580ms both; }
 .motion .hero__actions { animation: rise 800ms var(--ease) 660ms both; }
-.motion .profiles { animation: rise 800ms var(--ease) 740ms both; }
+.motion .hero__degree, .motion .profiles { animation: rise 800ms var(--ease) 740ms both; }
 .motion .portrait__frame { animation: wipe-up 1200ms var(--ease) 380ms both; }
 .motion .portrait figcaption, .motion .hero__foot { animation: fade 900ms var(--ease) 1000ms both; }
 .motion .hero__canvas { animation: fade 1600ms var(--ease) 200ms both; }
@@ -30,7 +28,6 @@
 .reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px); }
 .reveal-ready .split-title { transition: clip-path 950ms var(--ease) 80ms, transform 950ms var(--ease) 80ms; clip-path: inset(-.1em -.1em -.25em -.1em); }
 .reveal-ready .reveal:not(.is-visible) .split-title { clip-path: inset(-.1em -.1em 100% -.1em); transform: translateY(.35em); }
-.reveal-ready .reveal .section-id { transition: opacity 500ms var(--ease); }
 
 /* Data marks draw in when their panel arrives */
 .reveal-ready .reveal .ci-bars__fill,
@@ -63,7 +60,6 @@
 
 /* ---------- Reduced motion ---------- */
 html:not(.motion) .card.is-entering { animation: none; }
-html:not(.motion) .scroll-cue__line::after { animation: none; transform: translateY(12px); }
 html:not(.motion) .card:hover { transform: none; }
 html:not(.motion) .card__visual--shot img, html:not(.motion) .card:hover .card__visual--shot img { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
