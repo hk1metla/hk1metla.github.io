@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skillens: evaluation coverage audit on OULAD | Shahzaib Naeem</title>
+<meta name="description" content="Preprint by Shahzaib Naeem. Of 25,797 learners with test records in OULAD, 43 could be scored offline. Hybrid nDCG@10 0.703 against 0.574 for ItemKNN; adjusted p = 0.221.">
+<meta name="author" content="Shahzaib Naeem">
+<link rel="canonical" href="https://hk1metla.github.io/research/skillens/">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shahzaib Naeem">
+<meta property="og:title" content="Skillens | Shahzaib Naeem">
+<meta property="og:description" content="Preprint by Shahzaib Naeem. Of 25,797 learners with test records in OULAD, 43 could be scored offline. Hybrid nDCG@10 0.703 against 0.574 for ItemKNN; adjusted p = 0.221.">
+<meta property="og:url" content="https://hk1metla.github.io/research/skillens/">
+<meta property="og:image" content="https://hk1metla.github.io/assets/images/og-image.png">
+<meta property="article:author" content="https://hk1metla.github.io/">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skillens | Shahzaib Naeem">
+<meta name="twitter:description" content="Preprint by Shahzaib Naeem. Of 25,797 learners with test records in OULAD, 43 could be scored offline. Hybrid nDCG@10 0.703 against 0.574 for ItemKNN; adjusted p = 0.221.">
+<meta name="twitter:image" content="https://hk1metla.github.io/assets/images/og-image.png">
+<meta name="citation_title" content="Skillens: Hybrid Educational Recommendation and an Audit of Evaluation Coverage on OULAD">
+<meta name="citation_author" content="Naeem, Shahzaib">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_doi" content="10.5281/zenodo.25169289">
+<meta name="citation_publisher" content="Zenodo">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.remove("no-js"); d.classList.add("js");
+    try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion"); } catch (e) {}
+    try { var t = localStorage.getItem("sn-theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/animations.css">
+<link rel="stylesheet" href="../../assets/css/responsive.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://hk1metla.github.io/research/skillens/#article",
+      "headline": "Skillens: Hybrid Educational Recommendation and an Audit of Evaluation Coverage on OULAD",
+      "name": "Skillens: Hybrid Educational Recommendation and an Audit of Evaluation Coverage on OULAD",
+      "author": {
+        "@type": "Person",
+        "@id": "https://hk1metla.github.io/#person",
+        "name": "Shahzaib Naeem",
+        "url": "https://hk1metla.github.io/"
+      },
+      "datePublished": "2026-12-14",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.25169289"
+      },
+      "sameAs": "https://doi.org/10.5281/zenodo.25169289",
+      "url": "https://hk1metla.github.io/research/skillens/",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creativeWorkStatus": "Preprint, not peer reviewed",
+      "description": "Preprint by Shahzaib Naeem. Of 25,797 learners with test records in OULAD, 43 could be scored offline. Hybrid nDCG@10 0.703 against 0.574 for ItemKNN; adjusted p = 0.221."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hk1metla.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://hk1metla.github.io/#research"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Skillens",
+          "item": "https://hk1metla.github.io/research/skillens/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="../../assets/js/theme.js" defer></script>
+<script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/motion.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="nav is-scrolled" id="top">
+  <div class="container nav__inner">
+    <a class="brand" href="../../"><span class="brand__mark" aria-hidden="true">SN<i>.</i></span><span class="brand__name">Shahzaib Naeem</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#research" aria-current="page" class="is-active">Research</a></li>
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#profile">About</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--small btn--primary nav__cv" href="../../Shahzaib-Naeem-CV.pdf" download>Download CV</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="article-hero" aria-labelledby="a-title">
+  <div class="bg-contours" aria-hidden="true"></div>
+  <div class="container">
+    <p class="crumb mono"><a href="../../#research">Research</a><span aria-hidden="true">/</span><span>Skillens</span></p>
+    <h1 id="a-title">Skillens: Hybrid Educational Recommendation and an Audit of Evaluation Coverage on OULAD</h1>
+    <p class="section-lead">I built Skillens as a course recommender, then audited its offline evaluation. Of 25,797 learners with test records, the ranking metric could score 43. This page summarises what was measured on those 43, how, and what the result does not show.</p>
+    <dl class="article-facts">
+      <div><dt>Status</dt><dd>Preprint, not peer reviewed</dd></div>
+      <div><dt>Published</dt><dd>Zenodo, 14 December 2026 (version 1.0)</dd></div>
+      <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25169289">10.5281/zenodo.25169289</a></dd></div>
+      <div><dt>Licence</dt><dd>Manuscript CC BY 4.0, code MIT</dd></div>
+    </dl>
+    <div class="article-actions">
+      <a class="btn btn--primary magnetic" href="https://doi.org/10.5281/zenodo.25169289">Read the preprint</a>
+      <a class="btn btn--ghost magnetic" href="https://github.com/hk1metla/CM3070-Skillens">Code and evaluation</a>
+      <a class="btn btn--ghost magnetic" href="https://cm370-skillens-kuxgzkqtmag6eozssjk5s6.streamlit.app/">Live demo</a>
+    </div>
+  </div>
+</section>
+<div class="container article-body study--skillens">
+  <nav class="toc" aria-label="On this page">
+    <a href="#question">Question</a><a href="#data">Data</a><a href="#models">Models</a><a href="#protocol">Evaluation protocol</a><a href="#results">Results</a><a href="#stats">Statistical tests</a><a href="#limits">Limitations</a><a href="#repro">Reproducibility</a><a href="#cite">Cite</a>
+  </nav>
+  <div class="prose">
+    <section id="question" class="reveal">
+      <h2>Question</h2>
+      <p>Offline evaluations of recommenders usually report a mean score. They rarely say how many users that mean is computed over, or why the rest were left out. I asked how many learners the Skillens evaluation could actually score, and whether its model comparison held when every model ranked the same candidates.</p>
+    </section>
+    <section id="data" class="reveal">
+      <h2>Data</h2>
+      <p>The Open University Learning Analytics Dataset (OULAD) records virtual learning environment activity. Every activity row maps to a module presentation, so each item is one course offering.</p>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th scope="col">Statistic</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Activity rows</td><td class="n">10,655,280</td></tr>
+          <tr><td>Clicks recorded in those rows</td><td class="n">39,605,099</td></tr>
+          <tr><td>Distinct students in activity data</td><td class="n">26,074</td></tr>
+          <tr><td>Module-presentation items</td><td class="n">22</td></tr>
+          <tr><td>Learners with test records</td><td class="n">25,797</td></tr>
+          <tr class="hl"><td>Learners with a test offering absent from training</td><td class="n">43 (0.167%)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="models" class="reveal">
+      <h2>Models</h2>
+      <ul>
+        <li>Popularity, ranking offerings by activity.</li>
+        <li>TF-IDF text similarity over constructed titles and descriptions. Fitted to the 22 items it produces 124 features. The text is built from subject labels the repository assigns, which OULAD does not verify.</li>
+        <li>Item-based collaborative filtering (ItemKNN) on log-scaled activity counts.</li>
+        <li>A hybrid that normalises each list and weights text 0.6 and collaborative 0.4.</li>
+      </ul>
+    </section>
+    <section id="protocol" class="reveal">
+      <h2>Evaluation protocol</h2>
+      <p>The audit used Skillens v1.0.1 (commit 6a22ff2) and was repeated on the OULAD-only source snapshot 7ee677c. Each learner's records are sorted by relative day and split at 60% and 80% into training, validation and test. Validation rows are reserved and unused. K = 10.</p>
+      <p>A learner is scored only if their test offering does not appear in their training history. Two candidate policies are reported: the original rules, where each component returns up to 2K candidates, and a shared policy where every model ranks the same unseen offerings.</p>
+      <figure class="plate">
+        <p class="mono plate__label">Coverage, drawn to scale</p>
+        <div class="ci-bars" role="img" aria-label="26,074 students in activity data, 25,797 with test records, 43 scorable, 24 if validation counts as prior history">
+          <div class="cov"><span>26,074 in activity data</span><i style="--w:100%"></i></div>
+          <div class="cov"><span>25,797 with test records</span><i style="--w:98.9%"></i></div>
+          <div class="cov cov--hit"><span>43 with an unseen test offering</span><i style="--w:.17%"></i></div>
+          <div class="cov cov--hit"><span>24 if validation counts as history</span><i style="--w:.09%"></i></div>
+        </div>
+        <figcaption>For 19 of the 43 learners, the target offering had already appeared in their validation records.</figcaption>
+      </figure>
+    </section>
+    <section id="results" class="reveal">
+      <h2>Results</h2>
+      <p>Mean nDCG@10 over the 43 eligible learners, with 95% percentile bootstrap intervals. Both tables come from the same audit run; the second changes only the candidate policy.</p>
+      <h3 class="mono plate__label" style="margin-top:1.5rem">Original ranking rules (preprint Table 2)</h3>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th scope="col">Model</th><th scope="col">Precision@10</th><th scope="col">Recall@10</th><th scope="col">nDCG@10</th><th scope="col">95% interval</th></tr></thead>
+        <tbody>
+          <tr><td>Popularity</td><td class="n">0.074</td><td class="n">0.744</td><td class="n">0.384</td><td class="n">[0.287, 0.486]</td></tr>
+          <tr><td>TF-IDF</td><td class="n">0.095</td><td class="n">0.953</td><td class="n">0.440</td><td class="n">[0.400, 0.475]</td></tr>
+          <tr><td>ItemKNN</td><td class="n">0.100</td><td class="n">1.000</td><td class="n">0.574</td><td class="n">[0.512, 0.640]</td></tr>
+          <tr class="hl"><td>Hybrid</td><td class="n">0.100</td><td class="n">1.000</td><td class="n">0.703</td><td class="n">[0.628, 0.780]</td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="mono plate__label" style="margin-top:1.75rem">Shared unseen catalogue (preprint Table 3, exploratory)</h3>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th scope="col">Model</th><th scope="col">Precision@10</th><th scope="col">Recall@10</th><th scope="col">nDCG@10</th><th scope="col">95% interval</th></tr></thead>
+        <tbody>
+          <tr><td>Popularity</td><td class="n">0.077</td><td class="n">0.767</td><td class="n">0.398</td><td class="n">[0.302, 0.498]</td></tr>
+          <tr><td>TF-IDF</td><td class="n">0.095</td><td class="n">0.953</td><td class="n">0.550</td><td class="n">[0.488, 0.616]</td></tr>
+          <tr><td>ItemKNN</td><td class="n">0.100</td><td class="n">1.000</td><td class="n">0.574</td><td class="n">[0.512, 0.640]</td></tr>
+          <tr class="hl"><td>Hybrid</td><td class="n">0.100</td><td class="n">1.000</td><td class="n">0.732</td><td class="n">[0.657, 0.806]</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:1rem">Each eligible learner has one relevant item, so Precision@10 cannot exceed 0.1. ItemKNN and the hybrid both retrieved all 43 targets; nDCG differs only in where the target appeared.</p>
+    </section>
+    <section id="stats" class="reveal">
+      <h2>Statistical tests</h2>
+      <p>Intervals use 10,000 percentile user-bootstrap resamples with seed 42. Model pairs are compared with two-sided paired Wilcoxon signed-rank tests, Bonferroni-corrected across 12 tests.</p>
+      <ul>
+        <li>Original rules: the hybrid ranked the target higher than ItemKNN for 28 learners, lower for 6 and the same for 9. Adjusted <i>p</i> = 0.221.</li>
+        <li>Shared catalogue: 29 higher, 6 lower, 8 the same. Adjusted <i>p</i> = 0.0475. This policy was defined during the audit, so the result is exploratory.</li>
+      </ul>
+    </section>
+    <section id="limits" class="reveal">
+      <h2>Limitations</h2>
+      <ul>
+        <li>One dataset, one split and 43 scored learners. The comparison is retrospective.</li>
+        <li>Activity dates are offsets within each presentation, so the split cannot fully reconstruct calendar order across presentations.</li>
+        <li>For 19 of the 43 learners, the target had already appeared in validation.</li>
+        <li>Item text is constructed from assigned subject labels.</li>
+        <li>The evaluation measures the rank of one test offering. It does not measure learning gains, and the interface's explanations were not evaluated.</li>
+      </ul>
+    </section>
+    <section id="repro" class="reveal">
+      <h2>Reproducibility</h2>
+      <p>The Zenodo record includes the manuscript, LaTeX source, audit scripts, aggregate results, a software manifest and the source snapshot. OULAD is obtained separately from <a href="https://doi.org/10.24432/C5KK69">its DOI</a>. The repository's <a href="https://github.com/hk1metla/CM3070-Skillens/tree/main/evaluation">evaluation folder</a> reruns each table.</p>
+    </section>
+    <section id="cite" class="reveal">
+      <h2>Cite</h2>
+      <div class="cite">
+        <pre id="bib-skillens">@misc{naeem2026skillens,
+  author    = {Naeem, Shahzaib},
+  title     = {Skillens: Hybrid Educational Recommendation and an
+               Audit of Evaluation Coverage on OULAD},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.25169289},
+  note      = {Preprint}
+}</pre>
+        <button class="copy js-only" type="button" data-copy="bib-skillens">Copy BibTeX</button>
+      </div>
+    </section>
+  </div>
+</div>
+<section class="next-study"><div class="container"><a href="../quantmind/"><span class="mono">Next study</span><strong>QuantMind: Evaluating Portfolio Policies and Attribution-Grounded Explanations</strong></a></div></section>
+</main>
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; 2026 Shahzaib Naeem</p>
+    <p class="mono">Figures on this page come from the preprint and its archived results.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>
