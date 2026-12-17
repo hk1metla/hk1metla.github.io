@@ -397,9 +397,10 @@
 .edu { margin-top: clamp(3rem, 2rem + 3vw, 5.5rem); padding-top: clamp(3rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--border); align-items: start; }
 .edu__degree { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav-h) + 2rem); }
 .edu__head { grid-column: 1 / -1; margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.logo-chip { display: block; background: #fff; border-radius: 8px; padding: 6px 10px; box-sizing: content-box; height: 44px; width: auto; margin-top: .75rem; box-shadow: 0 0 0 1px var(--line, rgba(128,128,128,.25)); }
-.logo-chip--wide { height: 36px; margin: 0 0 1.25rem; }
-.logo-chip--school { height: 56px; }
+.school-logo, .logo-chip { background: #fff; border-radius: 6px; object-fit: contain; box-shadow: 0 0 0 1px var(--line); box-sizing: border-box; }
+.school-logo { width: 56px; height: 44px; padding: 4px; flex: none; }
+.logo-chip--wide { display: block; width: auto; height: 32px; padding: 4px 8px; margin-bottom: 1.25rem; box-sizing: content-box; }
+.tl__body--logo { display: flex; gap: 1rem; align-items: flex-start; }
 .edu__class { font: 600 clamp(2.4rem, 1.4rem + 3vw, 3.9rem)/1 var(--font-display); font-stretch: 94%; letter-spacing: -.028em; color: var(--accent); }
 .edu__title { font-size: clamp(1.3rem, 1.05rem + .7vw, 1.6rem); font-stretch: 96%; letter-spacing: -.015em; line-height: 1.2; margin-top: 1rem; }
 .edu__inst { margin-top: .8rem; color: var(--text-2); }
