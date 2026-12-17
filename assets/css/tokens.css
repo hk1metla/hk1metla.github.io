@@ -17,12 +17,12 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Display widths (Instrument Sans width axis) */
-  --wdth-name: 76%;
-  --wdth-head: 84%;
+  --wdth-name: 86%;
+  --wdth-head: 88%;
   --wdth-text: 100%;
 
   /* Fluid type scale */
-  --fs-name: clamp(4.2rem, 0.6rem + 12.4vw, 13.25rem);
+  --fs-name: clamp(4.2rem, 0.5rem + 10.6vw, 11.5rem);
   --fs-h2: clamp(2.6rem, 1.1rem + 4.6vw, 5.5rem);
   --fs-h3: clamp(1.65rem, 1.15rem + 1.5vw, 2.55rem);
   --fs-h4: clamp(1.2rem, 1.05rem + .5vw, 1.45rem);

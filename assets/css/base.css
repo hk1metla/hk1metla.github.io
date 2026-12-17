@@ -18,7 +18,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-display); font-weight: 560; font-stretch: var(--wdth-head);
   letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance;
 }
-h2 { font-size: var(--fs-h2); letter-spacing: -0.032em; line-height: .96; }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.028em; line-height: .98; }
 h3 { font-size: var(--fs-h3); line-height: 1.08; }
 p, li, dd { text-wrap: pretty; }
 strong { font-weight: 600; }
