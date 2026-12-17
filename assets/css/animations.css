@@ -1,42 +1,72 @@
-/* Motion. Everything here is gated behind .js so content is visible without JavaScript,
-   and switched off for people who prefer reduced motion. */
+/* Motion system.
+   html.motion       set before paint when the visitor has not asked for reduced motion
+   html.reveal-ready set by motion.js once scroll reveals are wired up
+   Without either class every element is simply visible. */
 
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cue { 0% { transform: translateY(-14px); } 60%, 100% { transform: translateY(40px); } }
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wipe-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 
-/* Hero entrance: one orchestrated sequence on load */
-.js .hero-in { opacity: 0; animation: rise var(--t-hero) var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
-.js .hero__field { opacity: 0; animation: fade 1400ms var(--ease) 300ms forwards; }
+/* ---------- Hero entrance: one orchestrated sequence ---------- */
+.motion .hero__name .line > span { animation: line-up 1050ms var(--ease) both; }
+.motion .hero__name .line:nth-child(1) > span { animation-delay: 120ms; }
+.motion .hero__name .line:nth-child(2) > span { animation-delay: 230ms; }
+.motion .hero__id { animation: rise 700ms var(--ease) 40ms both; }
+.motion .hero__role { animation: rise 800ms var(--ease) 420ms both; }
+.motion .hero__statement { animation: rise 800ms var(--ease) 500ms both; }
+.motion .hero__support { animation: rise 800ms var(--ease) 580ms both; }
+.motion .hero__actions { animation: rise 800ms var(--ease) 660ms both; }
+.motion .profiles { animation: rise 800ms var(--ease) 740ms both; }
+.motion .portrait__frame { animation: wipe-up 1200ms var(--ease) 380ms both; }
+.motion .portrait figcaption, .motion .hero__foot { animation: fade 900ms var(--ease) 1000ms both; }
+.motion .hero__canvas { animation: fade 1600ms var(--ease) 200ms both; }
+.motion .hero__light { animation: fade 1200ms var(--ease) both; }
 
-/* Section reveals */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+/* ---------- Scroll reveals ---------- */
+.reveal-ready .reveal { transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
+.reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px); }
+.reveal-ready .split-title { transition: clip-path 950ms var(--ease) 80ms, transform 950ms var(--ease) 80ms; clip-path: inset(-.1em -.1em -.25em -.1em); }
+.reveal-ready .reveal:not(.is-visible) .split-title { clip-path: inset(-.1em -.1em 100% -.1em); transform: translateY(.35em); }
+.reveal-ready .reveal .section-id { transition: opacity 500ms var(--ease); }
 
-/* Data marks draw in when their panel becomes visible */
-.js .reveal .funnel__bar,
-.js .reveal .bars__fill { transform: scaleX(0); transition: transform 900ms var(--ease); }
-.js .reveal.is-visible .funnel__bar,
-.js .reveal.is-visible .bars__fill { transform: scaleX(1); }
-.js .reveal .funnel li:nth-child(2) .funnel__bar, .js .reveal .bars li:nth-child(2) .bars__fill { transition-delay: 90ms; }
-.js .reveal .funnel li:nth-child(3) .funnel__bar, .js .reveal .bars li:nth-child(3) .bars__fill { transition-delay: 180ms; }
-.js .reveal .funnel li:nth-child(4) .funnel__bar, .js .reveal .bars li:nth-child(4) .bars__fill { transition-delay: 270ms; }
-.js .reveal .bars__ci { opacity: 0; transition: opacity 400ms var(--ease) 900ms; }
-.js .reveal.is-visible .bars__ci { opacity: 1; }
-.js .reveal .dots i { opacity: 0; transition: opacity 300ms var(--ease); transition-delay: calc(var(--i, 0) * 6ms + 300ms); }
-.js .reveal.is-visible .dots i { opacity: 1; }
+/* Data marks draw in when their panel arrives */
+.reveal-ready .reveal .ci-bars__fill,
+.reveal-ready .reveal .stackbar span,
+.reveal-ready .reveal .rank em { transition: transform 1000ms var(--ease); }
+.reveal-ready .reveal:not(.is-visible) .ci-bars__fill,
+.reveal-ready .reveal:not(.is-visible) .stackbar span,
+.reveal-ready .reveal:not(.is-visible) .rank em { transform: scaleX(0); }
+.reveal-ready .reveal .ci-bars li:nth-child(2) .ci-bars__fill, .reveal-ready .reveal .stackbar span:nth-child(2), .reveal-ready .reveal .rank li:nth-child(2) em { transition-delay: 90ms; }
+.reveal-ready .reveal .ci-bars li:nth-child(3) .ci-bars__fill, .reveal-ready .reveal .stackbar span:nth-child(3), .reveal-ready .reveal .rank li:nth-child(3) em { transition-delay: 180ms; }
+.reveal-ready .reveal .ci-bars li:nth-child(4) .ci-bars__fill, .reveal-ready .reveal .rank li:nth-child(4) em { transition-delay: 270ms; }
+.reveal-ready .reveal .ci-bars__ci, .reveal-ready .reveal .forest .pt { transition: opacity 500ms var(--ease) 800ms; }
+.reveal-ready .reveal:not(.is-visible) .ci-bars__ci, .reveal-ready .reveal:not(.is-visible) .forest .pt { opacity: 0; }
+.reveal-ready .reveal .draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1500ms var(--ease) 200ms; }
+.reveal-ready .reveal:not(.is-visible) .draw { stroke-dashoffset: 1; }
+.reveal-ready .reveal .probes tbody tr { transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+.reveal-ready .reveal:not(.is-visible) .probes tbody tr { opacity: 0; transform: translateX(-8px); }
+.reveal-ready .reveal .probes tbody tr:nth-child(n+3) { transition-delay: calc(var(--i, 0) * 70ms + 400ms); }
 
-.preview--track path { stroke-dasharray: 260; stroke-dashoffset: 0; }
-.js .reveal .preview--track path { stroke-dashoffset: 260; transition: stroke-dashoffset 1400ms var(--ease) 200ms; }
-.js .reveal.is-visible .preview--track path { stroke-dashoffset: 0; }
+/* Project filtering */
+.card.is-entering { animation: card-in 520ms var(--ease) both; }
 
-@media (hover: hover) {
-  .tile:hover { transform: translateY(-3px); }
+/* Hover lift on devices with a real pointer */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-3px); }
 }
 
+/* Theme switch: a circular wipe from the toggle (View Transitions API, where supported) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- Reduced motion ---------- */
+html:not(.motion) .card.is-entering { animation: none; }
+html:not(.motion) .scroll-cue__line::after { animation: none; transform: translateY(12px); }
+html:not(.motion) .card:hover { transform: none; }
+html:not(.motion) .card__visual--shot img, html:not(.motion) .card:hover .card__visual--shot img { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
-  .js .hero-in, .js .reveal, .js .hero__field { opacity: 1; transform: none; }
-  .tile:hover { transform: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }
