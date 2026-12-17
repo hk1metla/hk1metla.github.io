@@ -136,7 +136,7 @@
   <div class="container">
     <p class="crumb mono"><a href="../../#research">Research</a><span aria-hidden="true">/</span><span>QuantMind</span></p>
     <h1 id="a-title">QuantMind: Evaluating Portfolio Policies and Attribution-Grounded Explanations</h1>
-    <p class="section-lead">QuantMind combines a reinforcement learning portfolio policy, Shapley attribution and a local language model that explains each allocation. This revised preprint re-evaluates the saved experiments: the policy shows no demonstrated advantage over buy and hold, and the explanation checker accepts misleading text.</p>
+    <p class="section-lead">QuantMind combines a reinforcement learning portfolio policy, Shapley attribution and a local language model that explains each allocation. This study re-evaluates the saved experiments: the policy shows no demonstrated advantage over buy and hold, and the explanation checker accepts misleading text.</p>
     <dl class="article-facts">
       <div><dt>Status</dt><dd>Preprint, not peer reviewed</dd></div>
       <div><dt>Published</dt><dd>Zenodo, 14 December 2026</dd></div>
@@ -144,8 +144,8 @@
       <div><dt>Licence</dt><dd>CC BY 4.0</dd></div>
     </dl>
     <div class="article-actions">
-      <a class="btn btn--primary magnetic" href="https://doi.org/10.5281/zenodo.25202984">Read the preprint</a>
-      <a class="btn btn--ghost magnetic" href="https://github.com/hk1metla/QuantMind">Code</a>
+      <a class="btn btn--primary magnetic" href="https://doi.org/10.5281/zenodo.25202984">Read Paper</a>
+      <a class="btn btn--ghost magnetic" href="https://github.com/hk1metla/QuantMind">Source Code</a>
     </div>
   </div>
 </section>
@@ -170,11 +170,11 @@
     </section>
     <section id="protocol" class="reveal">
       <h2>Evaluation protocol</h2>
-      <p>Policies were trained on data before 2022 and evaluated on 751 return dates from 4 January 2022 to 30 December 2024. All five saved price-only seeds are reported against equal-initial-weight buy and hold. Uncertainty uses 10,000 joint-date bootstrap resamples, with a 20-day circular block bootstrap as a sensitivity check. No new policies were trained and no new language-model outputs were generated for this revision.</p>
+      <p>Policies were trained on data before 2022 and evaluated on 751 return dates from 4 January 2022 to 30 December 2024. All five saved price-only seeds are reported against equal-initial-weight buy and hold. Uncertainty uses 10,000 joint-date bootstrap resamples, with a 20-day circular block bootstrap as a sensitivity check. The analysis uses the previously trained policies and previously generated language-model outputs.</p>
     </section>
     <section id="policy" class="reveal">
       <h2>Policy results</h2>
-      <div class="table-scroll"><table class="data">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Policy results table"><table class="data">
         <thead><tr><th scope="col">Comparison</th><th scope="col">Point</th><th scope="col">IID dates, 95%</th><th scope="col">20-day blocks, 95%</th></tr></thead>
         <tbody>
           <tr class="hl"><td>Mean price-only Sharpe minus buy and hold</td><td class="n">-0.259</td><td class="n">[-0.718, 0.206]</td><td class="n">[-0.659, 0.170]</td></tr>
@@ -191,7 +191,7 @@
       <h2>Explanation checker</h2>
       <p>For 100 sampled decisions, the checker accepted 70 outputs on the first attempt and 13 on the second. The remaining 17 fell back to a template. Accepted saved outputs still contain unsupported interpretations.</p>
       <p>Seven hand-written probes then tested the checker directly. It accepted the faithful control and rejected the known sign error, but it also accepted all five misleading statements.</p>
-      <div class="table-scroll"><table class="data">
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Explanation checker probes table"><table class="data">
         <thead><tr><th scope="col">Case</th><th scope="col">Sentence</th><th scope="col">Checker</th></tr></thead>
         <tbody>
           <tr><td>Faithful control</td><td>Momentum increased the weight.</td><td class="n">Pass</td></tr>
@@ -216,12 +216,12 @@
     </section>
     <section id="repro" class="reveal">
       <h2>Reproducibility</h2>
-      <p>The repository holds the code, price and sentiment caches, 20 saved model files and 22 automated tests, including checks for look-ahead, the 40% cap, cost accounting and Shapley efficiency. In the preprint's review environment 19 tests passed; 3 could not run without Stable-Baselines3 and PyTorch installed. The Zenodo supplement adds the reanalysis code, numerical results, figures and input hashes.</p>
+      <p>The repository holds the code, price and sentiment caches, 20 saved model files and 22 automated tests, including checks for look-ahead, the 40% cap, cost accounting and Shapley efficiency. In the reported evaluation environment 19 tests passed; 3 could not run without Stable-Baselines3 and PyTorch installed. The Zenodo supplement adds the reanalysis code, numerical results, figures and input hashes.</p>
     </section>
     <section id="cite" class="reveal">
       <h2>Cite</h2>
       <div class="cite">
-        <pre id="bib-quantmind">@misc{naeem2026quantmind,
+        <pre id="bib-quantmind" tabindex="0" aria-label="BibTeX entry for QuantMind">@misc{naeem2026quantmind,
   author    = {Naeem, Shahzaib},
   title     = {QuantMind: Evaluating Portfolio Policies and
                Attribution-Grounded Explanations},
